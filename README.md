@@ -28,3 +28,17 @@ La carpeta `ui-kit/` contiene la librería de componentes visuales de RescuePet 
 - `ui-kit/style.css`: variables de color, tipografía y espaciado, y los componentes (botones, formularios, tarjetas, badges y alertas).
 - `ui-kit/index.html`: página de demostración con cada componente.
 - `ui-kit/README.md`: guía básica de uso.
+
+### Diseño responsivo (Actividad 6)
+Las tres vistas del sistema ya usan el UI Kit y un layout adaptable. Cada página enlaza dos hojas de estilo en este orden:
+- `ui-kit/style.css`: componentes del Design System (botones, campos, tarjetas, badges y alertas).
+- `css/layout.css`: estructura de las páginas con CSS Grid y Flexbox, y los puntos de ruptura.
+
+| Ancho | Qué cambia |
+|---|---|
+| 1024 px o más | Panel de inicio en 3 columnas, formulario con guía lateral, tabla completa |
+| 768 a 1023 px | Panel en 2 columnas, la guía del formulario pasa debajo |
+| Menos de 768 px | Menú vertical, todo en una columna, formulario y tabla al 100% del ancho (cada fila de la tabla se muestra como un bloque) |
+| Menos de 480 px | Menos relleno lateral y botones del formulario a todo el ancho |
+
+Rama de trabajo: `feature/responsive-layout`, creada desde `develop`.
