@@ -19,6 +19,12 @@ Diseñar un sistema que facilite la gestión de rescates y adopciones mediante e
 - `diagrama1_rescuepet`: contiene el diagrama UML de casos de uso.
 
 ### Estado del proyecto
-El proyecto cuenta con las fases de análisis, diseño de patrones y maquetación estructural en HTML5 puro completadas en la rama `develop`.
+El proyecto cuenta con las fases de análisis, diseño de patrones, maquetación estructural en HTML5 puro y la librería de componentes UI (Design System) completadas en la rama `develop`.
 
 "MAQUETACION.md": detalla la estructura semántica HTML5 de las vistas principales (`index.html`, `reportar.html`, `rescates.html`).
+
+### Design System (UI Kit)
+La carpeta `ui-kit/` contiene la librería de componentes visuales de RescuePet escrita en CSS3 puro:
+- `ui-kit/style.css`: variables de color, tipografía y espaciado, y los componentes (botones, formularios, tarjetas, badges y alertas).
+- `ui-kit/index.html`: página de demostración con cada componente.
+- `ui-kit/README.md`: guía básica de uso.
