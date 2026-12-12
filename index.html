@@ -3,35 +3,230 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>RescuePet</title>
+    <meta name="description" content="Panel de inicio de RescuePet, sistema de control de rescate y adopción animal.">
+    <title>Panel de inicio - RescuePet</title>
+    <!-- 1) Librería de componentes (Actividad 5)  2) Layout responsivo (Actividad 6) -->
+    <link rel="stylesheet" href="ui-kit/style.css">
+    <link rel="stylesheet" href="css/layout.css">
 </head>
-<body>
-    <header>
-        <h1>RescuePet</h1>
-        <p>Sistema de control de rescate y adopción animal</p>
-        <nav>
-            <ul>
-                <li><a href="index.html">Inicio</a></li>
-                <li><a href="reportar.html">Reportar Caso</a></li>
-                <li><a href="rescates.html">Lista de Rescates</a></li>
-            </ul>
-        </nav>
+<body class="app">
+
+    <!-- Íconos SVG definidos una sola vez y reutilizados con <use> -->
+    <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+        <symbol id="i-paw" viewBox="0 0 24 24">
+            <ellipse cx="5.5" cy="10" rx="2.2" ry="2.8" fill="currentColor"/>
+            <ellipse cx="9.5" cy="5.6" rx="2.2" ry="2.9" fill="currentColor"/>
+            <ellipse cx="14.5" cy="5.6" rx="2.2" ry="2.9" fill="currentColor"/>
+            <ellipse cx="18.5" cy="10" rx="2.2" ry="2.8" fill="currentColor"/>
+            <path d="M12 11.5c-3 0-6 3.6-6 6.3 0 1.8 1.4 2.7 3 2.7 1.3 0 2-.6 3-.6s1.7.6 3 .6c1.6 0 3-.9 3-2.7 0-2.7-3-6.3-6-6.3z" fill="currentColor"/>
+        </symbol>
+        <symbol id="i-dog" viewBox="0 0 120 120">
+            <g fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M38 36Q60 24 82 36Q92 50 90 70Q88 96 60 100Q32 96 30 70Q28 50 38 36Z"/>
+                <path d="M38 37Q20 34 16 56Q14 72 26 74Q31 60 34 48"/>
+                <path d="M82 37Q100 34 104 56Q106 72 94 74Q89 60 86 48"/>
+                <ellipse cx="60" cy="80" rx="14" ry="11"/>
+                <path d="M60 79v6M60 85q-5 5-10 1M60 85q5 5 10 1"/>
+            </g>
+            <circle cx="48" cy="60" r="3.6" fill="currentColor"/>
+            <circle cx="72" cy="60" r="3.6" fill="currentColor"/>
+            <ellipse cx="60" cy="75" rx="5.5" ry="3.8" fill="currentColor"/>
+        </symbol>
+        <symbol id="i-cat" viewBox="0 0 120 120">
+            <g fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M30 50L34 18L52 34Q60 32 68 34L86 18L90 50Q96 62 92 76Q84 100 60 102Q36 100 28 76Q24 62 30 50Z"/>
+                <path d="M60 80q0 7-8 7M60 80q0 7 8 7"/>
+                <path d="M18 72l22 3M18 83l22-3M102 72l-22 3M102 83l-22-3"/>
+            </g>
+            <ellipse cx="46" cy="62" rx="3.4" ry="4.4" fill="currentColor"/>
+            <ellipse cx="74" cy="62" rx="3.4" ry="4.4" fill="currentColor"/>
+            <path d="M55 74h10l-5 6z" fill="currentColor"/>
+        </symbol>
+        <symbol id="i-alert" viewBox="0 0 24 24">
+            <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M10.3 3.9L2.4 17.5a2 2 0 0 0 1.7 3h15.8a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/>
+                <path d="M12 9v4M12 17h.01"/>
+            </g>
+        </symbol>
+        <symbol id="i-plus" viewBox="0 0 24 24">
+            <path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+        </symbol>
+    </svg>
+
+    <a class="skip-link" href="#contenido">Saltar al contenido</a>
+
+    <header class="app-header">
+        <div class="wrap app-header-inner">
+            <a class="brand" href="index.html">
+                <span class="brand-mark"><svg aria-hidden="true"><use href="#i-paw"/></svg></span>
+                <span>
+                    <span class="brand-name">RescuePet</span>
+                    <span class="brand-sub">Sistema de control de rescate y adopción animal</span>
+                </span>
+            </a>
+            <nav aria-label="Navegación principal">
+                <ul class="nav-list">
+                    <li><a class="nav-link" href="index.html" aria-current="page">Inicio</a></li>
+                    <li><a class="nav-link" href="reportar.html">Reportar caso</a></li>
+                    <li><a class="nav-link" href="rescates.html">Lista de rescates</a></li>
+                </ul>
+            </nav>
+        </div>
     </header>
-    <main>
-        <section>
-            <h2>Bienvenidos a RescuePet</h2>
-            <p>Nuestra misión es conectar a animales rescatados en situación de calle o vulnerabilidad con hogares temporales y definitivos que les brinden una segunda oportunidad.</p>
-        </section>
-        <section>
-            <h3>Últimas Acciones</h3>
-            <article>
-                <h4>Jornada de Adopción Masiva</h4>
-                <p>Este fin de semana llevaremos a cabo una feria presencial con los canes y felinos listos para un nuevo hogar.</p>
-            </article>
-        </section>
+
+    <main id="contenido" class="app-main">
+        <div class="wrap">
+
+            <section class="page-head" aria-labelledby="titulo-pagina">
+                <div class="page-head-text">
+                    <p class="eyebrow">Panel de inicio</p>
+                    <h1 id="titulo-pagina">Bienvenidos a RescuePet</h1>
+                    <p class="lead">Nuestra misión es conectar a animales rescatados en situación de calle o vulnerabilidad con hogares temporales y definitivos que les brinden una segunda oportunidad.</p>
+                </div>
+                <div class="page-actions">
+                    <a class="btn btn-primary btn-lg" href="reportar.html"><svg aria-hidden="true"><use href="#i-plus"/></svg>Reportar un animal</a>
+                    <a class="btn btn-outline btn-lg" href="rescates.html">Ver rescates</a>
+                </div>
+            </section>
+
+            <div class="dashboard">
+
+                <div class="alert alert-danger dash-alerta" role="alert">
+                    <svg class="alert-icon" aria-hidden="true"><use href="#i-alert"/></svg>
+                    <div>
+                        <p class="alert-title">Caso #003 con urgencia alta</p>
+                        <p class="alert-text">El equipo va en camino a la Ciudadela Universitaria. Confirme la llegada en la lista de rescates.</p>
+                    </div>
+                </div>
+
+                <section class="dash-urgente" aria-labelledby="titulo-urgente">
+                    <h2 id="titulo-urgente" class="section-title">Caso más urgente</h2>
+                    <article class="card card-horizontal card-urgent" aria-labelledby="animal-canela">
+                        <div class="card-media">
+                            <div class="card-badges cluster">
+                                <span class="badge badge-alta">Urgencia alta</span>
+                                <span class="badge badge-en-rescate">En rescate</span>
+                            </div>
+                            <svg role="img" aria-label="Ilustración de un perro"><use href="#i-dog"/></svg>
+                        </div>
+                        <div class="card-content">
+                            <div class="card-body">
+                                <div>
+                                    <h3 class="card-title" id="animal-canela">Canela</h3>
+                                    <p class="card-subtitle">Perra mestiza · Caso #003</p>
+                                </div>
+                                <dl class="card-facts">
+                                    <div><dt>Edad aprox.</dt><dd>2 años</dd></div>
+                                    <div><dt>Sexo</dt><dd>Hembra</dd></div>
+                                    <div><dt>Ubicación</dt><dd>Ciudadela Universitaria</dd></div>
+                                    <div><dt>Reportado</dt><dd>Hace 40 min</dd></div>
+                                </dl>
+                                <p class="card-text">Herida en la pata trasera izquierda. Un vecino la mantiene a la sombra mientras llega el equipo.</p>
+                            </div>
+                            <div class="card-footer">
+                                <button type="button" class="btn btn-danger">Enviar equipo ahora</button>
+                                <a class="btn btn-outline" href="rescates.html">Ver en la lista</a>
+                            </div>
+                        </div>
+                    </article>
+                </section>
+
+                <section class="dash-resumen panel" aria-labelledby="titulo-resumen">
+                    <h2 id="titulo-resumen" class="section-title">Estado de los casos</h2>
+                    <div class="status-bar" aria-hidden="true">
+                        <span class="seg-rescate" style="flex-grow: 1"></span>
+                        <span class="seg-veterinaria" style="flex-grow: 1"></span>
+                        <span class="seg-refugio" style="flex-grow: 1"></span>
+                        <span class="seg-adoptado" style="flex-grow: 1"></span>
+                    </div>
+                    <ul class="status-list">
+                        <li><span class="badge badge-reportado">Reportado</span><span class="status-count">0</span></li>
+                        <li><span class="badge badge-en-rescate">En rescate</span><span class="status-count">1</span></li>
+                        <li><span class="badge badge-veterinaria">En atención veterinaria</span><span class="status-count">1</span></li>
+                        <li><span class="badge badge-refugio">En refugio</span><span class="status-count">1</span></li>
+                        <li><span class="badge badge-adoptado">Adoptado</span><span class="status-count">1</span></li>
+                    </ul>
+                    <p class="status-total"><span>Total de casos</span><span>4</span></p>
+                </section>
+
+                <section class="dash-recientes" aria-labelledby="titulo-recientes">
+                    <div class="section-head">
+                        <h2 id="titulo-recientes" class="section-title">Animales en seguimiento</h2>
+                        <a href="rescates.html">Ver los 4 casos</a>
+                    </div>
+                    <div class="cards-grid">
+                        <article class="card" aria-labelledby="animal-tomas">
+                            <div class="card-media is-cat">
+                                <div class="card-badges cluster">
+                                    <span class="badge badge-media">Urgencia media</span>
+                                </div>
+                                <svg role="img" aria-label="Ilustración de un gato"><use href="#i-cat"/></svg>
+                            </div>
+                            <div class="card-body">
+                                <div>
+                                    <h3 class="card-title" id="animal-tomas">Tomás</h3>
+                                    <p class="card-subtitle">Gato común · Caso #004</p>
+                                </div>
+                                <p class="card-text">Llegó deshidratado. Recibe suero y control dos veces al día.</p>
+                                <div><span class="badge badge-veterinaria">En atención veterinaria</span></div>
+                            </div>
+                            <div class="card-footer">
+                                <button type="button" class="btn btn-primary">Actualizar estado</button>
+                            </div>
+                        </article>
+
+                        <article class="card" aria-labelledby="animal-lucero">
+                            <div class="card-media">
+                                <div class="card-badges cluster">
+                                    <span class="badge badge-baja">Urgencia baja</span>
+                                </div>
+                                <svg role="img" aria-label="Ilustración de un perro"><use href="#i-dog"/></svg>
+                            </div>
+                            <div class="card-body">
+                                <div>
+                                    <h3 class="card-title" id="animal-lucero">Lucero</h3>
+                                    <p class="card-subtitle">Perro mestizo · Caso #001</p>
+                                </div>
+                                <p class="card-text">Rescatado en la Av. Circunvalación. Ya se recuperó, está vacunado y es tranquilo con niños.</p>
+                                <div><span class="badge badge-refugio">En refugio</span></div>
+                            </div>
+                            <div class="card-footer">
+                                <button type="button" class="btn btn-secondary">Iniciar adopción</button>
+                            </div>
+                        </article>
+                    </div>
+                </section>
+
+                <section class="dash-acciones panel" aria-labelledby="titulo-acciones">
+                    <h2 id="titulo-acciones" class="section-title">Últimas acciones</h2>
+                    <ul class="news-list">
+                        <li class="news-item">
+                            <article>
+                                <span class="news-date">Este fin de semana</span>
+                                <h3>Jornada de Adopción Masiva</h3>
+                                <p>Este fin de semana llevaremos a cabo una feria presencial con los canes y felinos listos para un nuevo hogar.</p>
+                            </article>
+                        </li>
+                        <li class="news-item">
+                            <article>
+                                <span class="news-date">Caso #002</span>
+                                <h3>Mora ya tiene familia</h3>
+                                <p>La gata rescatada en el Barrio Central fue adoptada. El seguimiento se hace a los 30 días.</p>
+                            </article>
+                        </li>
+                    </ul>
+                </section>
+
+            </div>
+        </div>
     </main>
-    <footer>
-        <p>&copy; 2026 RescuePet - Todos los derechos reservados.</p>
+
+    <footer class="app-footer">
+        <div class="wrap app-footer-inner">
+            <p>&copy; 2026 RescuePet - Todos los derechos reservados.</p>
+            <p><a href="ui-kit/index.html">Design System (UI Kit)</a></p>
+        </div>
     </footer>
+
 </body>
 </html>

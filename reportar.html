@@ -3,55 +3,159 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Formulario para reportar un animal en situación de calle al equipo de RescuePet.">
     <title>Reportar Animal - RescuePet</title>
+    <!-- 1) Librería de componentes (Actividad 5)  2) Layout responsivo (Actividad 6) -->
+    <link rel="stylesheet" href="ui-kit/style.css">
+    <link rel="stylesheet" href="css/layout.css">
 </head>
-<body>
-    <header>
-        <h1>RescuePet</h1>
-        <nav>
-            <ul>
-                <li><a href="index.html">Inicio</a></li>
-                <li><a href="reportar.html">Reportar Caso</a></li>
-                <li><a href="rescates.html">Lista de Rescates</a></li>
-            </ul>
-        </nav>
+<body class="app">
+
+    <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+        <symbol id="i-paw" viewBox="0 0 24 24">
+            <ellipse cx="5.5" cy="10" rx="2.2" ry="2.8" fill="currentColor"/>
+            <ellipse cx="9.5" cy="5.6" rx="2.2" ry="2.9" fill="currentColor"/>
+            <ellipse cx="14.5" cy="5.6" rx="2.2" ry="2.9" fill="currentColor"/>
+            <ellipse cx="18.5" cy="10" rx="2.2" ry="2.8" fill="currentColor"/>
+            <path d="M12 11.5c-3 0-6 3.6-6 6.3 0 1.8 1.4 2.7 3 2.7 1.3 0 2-.6 3-.6s1.7.6 3 .6c1.6 0 3-.9 3-2.7 0-2.7-3-6.3-6-6.3z" fill="currentColor"/>
+        </symbol>
+        <symbol id="i-alert" viewBox="0 0 24 24">
+            <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M10.3 3.9L2.4 17.5a2 2 0 0 0 1.7 3h15.8a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/>
+                <path d="M12 9v4M12 17h.01"/>
+            </g>
+        </symbol>
+        <symbol id="i-send" viewBox="0 0 24 24">
+            <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 3L10 14"/>
+                <path d="M21 3l-7 18-4-7-7-4z"/>
+            </g>
+        </symbol>
+    </svg>
+
+    <a class="skip-link" href="#contenido">Saltar al contenido</a>
+
+    <header class="app-header">
+        <div class="wrap app-header-inner">
+            <a class="brand" href="index.html">
+                <span class="brand-mark"><svg aria-hidden="true"><use href="#i-paw"/></svg></span>
+                <span>
+                    <span class="brand-name">RescuePet</span>
+                    <span class="brand-sub">Sistema de control de rescate y adopción animal</span>
+                </span>
+            </a>
+            <nav aria-label="Navegación principal">
+                <ul class="nav-list">
+                    <li><a class="nav-link" href="index.html">Inicio</a></li>
+                    <li><a class="nav-link" href="reportar.html" aria-current="page">Reportar caso</a></li>
+                    <li><a class="nav-link" href="rescates.html">Lista de rescates</a></li>
+                </ul>
+            </nav>
+        </div>
     </header>
-    <main>
-        <section>
-            <h2>Formulario de Reporte de Animal en Situación de Calle</h2>
-            <p>Complete los siguientes campos obligatorios para notificar a nuestro equipo de rescate.</p>
-            <form action="#" method="POST">
-                <div>
-                    <label for="tipo_animal">Tipo de Animal:</label><br>
-                    <select id="tipo_animal" name="tipo_animal" required>
-                        <option value="">Seleccione una opción</option>
-                        <option value="perro">Perro</option>
-                        <option value="gato">Gato</option>
-                        <option value="otro">Otro</option>
-                    </select>
+
+    <main id="contenido" class="app-main">
+        <div class="wrap">
+
+            <section class="page-head" aria-labelledby="titulo-pagina">
+                <div class="page-head-text">
+                    <p class="eyebrow">Nuevo reporte</p>
+                    <h1 id="titulo-pagina">Formulario de Reporte de Animal en Situación de Calle</h1>
+                    <p class="lead">Complete los siguientes campos obligatorios para notificar a nuestro equipo de rescate.</p>
                 </div>
-                <br>
-                <div>
-                    <label for="ubicacion">Ubicación exacta del incidente:</label><br>
-                    <input type="text" id="ubicacion" name="ubicacion" placeholder="Ej. Calle 5 y Av. Metropolitana" required>
-                </div>
-                <br>
-                <div>
-                    <label for="descripcion">Descripción física y estado de salud aparente:</label><br>
-                    <textarea id="descripcion" name="descripcion" rows="4" cols="40" placeholder="Describa el color, tamaño y si presenta heridas visibles..." required></textarea>
-                </div>
-                <br>
-                <div>
-                    <label for="contacto">Teléfono de contacto del reportante:</label><br>
-                    <input type="tel" id="contacto" name="contacto" placeholder="0999999999" required>
-                </div>
-                <br>
-                <button type="submit">Enviar Reporte</button>
-            </form>
-        </section>
+            </section>
+
+            <div class="report-layout">
+
+                <section class="card card-static report-card" aria-labelledby="titulo-form">
+                    <div class="card-body">
+                        <h2 id="titulo-form" class="visually-hidden">Datos del reporte</h2>
+                        <form class="form" action="#" method="POST">
+
+                            <p class="form-note">Los campos con <span class="required">*</span> son obligatorios.</p>
+
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label class="form-label" for="tipo_animal">Tipo de animal <span class="required">*</span></label>
+                                    <select class="form-control" id="tipo_animal" name="tipo_animal" required>
+                                        <option value="">Seleccione una opción</option>
+                                        <option value="perro">Perro</option>
+                                        <option value="gato">Gato</option>
+                                        <option value="otro">Otro</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label" for="urgencia">Nivel de urgencia <span class="required">*</span></label>
+                                    <select class="form-control" id="urgencia" name="urgencia" required aria-describedby="urgencia-ayuda">
+                                        <option value="">Seleccione el nivel</option>
+                                        <option value="alta">Alta: herido o en peligro inmediato</option>
+                                        <option value="media">Media: enfermo o desnutrido</option>
+                                        <option value="baja">Baja: sano y sin hogar</option>
+                                    </select>
+                                    <p class="form-help" id="urgencia-ayuda">Define el orden en que se asignan los equipos.</p>
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label class="form-label" for="ubicacion">Ubicación exacta del incidente <span class="required">*</span></label>
+                                <input class="form-control" type="text" id="ubicacion" name="ubicacion" placeholder="Ej. Calle 5 y Av. Metropolitana" required aria-describedby="ubicacion-ayuda">
+                                <p class="form-help" id="ubicacion-ayuda">Indique calles y una referencia cercana para encontrar al animal.</p>
+                            </div>
+
+                            <div class="form-group">
+                                <label class="form-label" for="descripcion">Descripción física y estado de salud aparente <span class="required">*</span></label>
+                                <textarea class="form-control" id="descripcion" name="descripcion" rows="4" placeholder="Describa el color, tamaño y si presenta heridas visibles..." required></textarea>
+                            </div>
+
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label class="form-label" for="nombre">Nombre de quien reporta</label>
+                                    <input class="form-control" type="text" id="nombre" name="nombre" placeholder="Ej. María Zambrano" autocomplete="name">
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label" for="contacto">Teléfono de contacto del reportante <span class="required">*</span></label>
+                                    <input class="form-control" type="tel" id="contacto" name="contacto" placeholder="0999999999" required pattern="0[0-9]{9}" autocomplete="tel" aria-describedby="contacto-ayuda">
+                                    <p class="form-help" id="contacto-ayuda">Celular de 10 dígitos que empiece con 0.</p>
+                                </div>
+                            </div>
+
+                            <div class="form-actions">
+                                <button type="submit" class="btn btn-primary btn-lg"><svg aria-hidden="true"><use href="#i-send"/></svg>Enviar reporte</button>
+                                <button type="reset" class="btn btn-ghost btn-lg">Limpiar formulario</button>
+                            </div>
+                        </form>
+                    </div>
+                </section>
+
+                <aside class="report-aside" aria-label="Información sobre el reporte">
+                    <div class="alert alert-warning" role="status">
+                        <svg class="alert-icon" aria-hidden="true"><use href="#i-alert"/></svg>
+                        <div>
+                            <p class="alert-title">¿El animal está herido?</p>
+                            <p class="alert-text">Marque urgencia alta. Esos casos se atienden primero y el equipo sale apenas se recibe el reporte.</p>
+                        </div>
+                    </div>
+
+                    <section class="panel" aria-labelledby="titulo-pasos">
+                        <h2 id="titulo-pasos" class="section-title">Qué pasa después</h2>
+                        <ol class="steps">
+                            <li><p><strong>Revisión del caso</strong><span>Un administrador confirma los datos y la ubicación.</span></p></li>
+                            <li><p><strong>Asignación del equipo</strong><span>Se envía un voluntario según la urgencia.</span></p></li>
+                            <li><p><strong>Seguimiento</strong><span>El caso aparece en la lista de rescates con su estado.</span></p></li>
+                        </ol>
+                    </section>
+                </aside>
+
+            </div>
+        </div>
     </main>
-    <footer>
-        <p>&copy; 2026 RescuePet - Todos los derechos reservados.</p>
+
+    <footer class="app-footer">
+        <div class="wrap app-footer-inner">
+            <p>&copy; 2026 RescuePet - Todos los derechos reservados.</p>
+            <p><a href="ui-kit/index.html">Design System (UI Kit)</a></p>
+        </div>
     </footer>
+
 </body>
 </html>
