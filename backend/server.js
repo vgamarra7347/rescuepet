@@ -10,6 +10,8 @@ app.get('/', (req, res) => {
   res.json({ mensaje: 'Bienvenido a RescuePet' });
 });
 
+app.use('/rescates', require('./routes/rescates.routes'));
+
 mongoose.connect(process.env.MONGODB_URI)
   .then(() => {
     console.log('Conectado a MongoDB');
