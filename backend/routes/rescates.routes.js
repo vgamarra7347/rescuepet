@@ -5,5 +5,6 @@ const router = express.Router();
 
 router.get('/', rescates.listar);
 router.post('/', rescates.crear);
+router.get('/:id', rescates.obtener);
 
 module.exports = router;

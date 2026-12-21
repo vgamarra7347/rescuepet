@@ -15,3 +15,16 @@ exports.crear = async (req, res) => {
     res.status(400).json({ error: error.message });
   }
 };
+
+// GET /rescates/:id: busca un caso
+exports.obtener = async (req, res) => {
+  try {
+    const rescate = await Rescate.findById(req.params.id);
+    if (!rescate) {
+      return res.status(404).json({ error: 'Rescate no encontrado' });
+    }
+    res.status(200).json(rescate);
+  } catch (error) {
+    res.status(400).json({ error: 'El id no es válido' });
+  }
+};
