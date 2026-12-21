@@ -28,3 +28,16 @@ exports.obtener = async (req, res) => {
     res.status(400).json({ error: 'El id no es válido' });
   }
 };
+
+// PUT /rescates/:id: actualiza un caso
+exports.actualizar = async (req, res) => {
+  try {
+    const rescate = await Rescate.findByIdAndUpdate(req.params.id, req.body, { returnDocument: 'after', runValidators: true });
+    if (!rescate) {
+      return res.status(404).json({ error: 'Rescate no encontrado' });
+    }
+    res.status(200).json(rescate);
+  } catch (error) {
+    res.status(400).json({ error: error.message });
+  }
+};
