@@ -41,3 +41,16 @@ exports.actualizar = async (req, res) => {
     res.status(400).json({ error: error.message });
   }
 };
+
+// DELETE /rescates/:id: elimina un caso
+exports.eliminar = async (req, res) => {
+  try {
+    const rescate = await Rescate.findByIdAndDelete(req.params.id);
+    if (!rescate) {
+      return res.status(404).json({ error: 'Rescate no encontrado' });
+    }
+    res.status(200).json({ mensaje: 'El caso de rescate fue eliminado' });
+  } catch (error) {
+    res.status(400).json({ error: 'El id no es válido' });
+  }
+};
