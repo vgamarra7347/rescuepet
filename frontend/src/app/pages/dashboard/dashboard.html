@@ -1,0 +1,154 @@
+<section class="page-head" aria-labelledby="titulo-pagina">
+  <div class="page-head-text">
+    <p class="eyebrow">Panel de inicio</p>
+    <h1 id="titulo-pagina">Bienvenidos a RescuePet</h1>
+    <p class="lead">Nuestra misión es conectar a animales rescatados en situación de calle o vulnerabilidad con hogares temporales y definitivos que les brinden una segunda oportunidad.</p>
+  </div>
+  <div class="page-actions">
+    <a class="btn btn-primary btn-lg" routerLink="/reportar"><svg aria-hidden="true"><use href="#i-plus" /></svg>Reportar un animal</a>
+    <a class="btn btn-outline btn-lg" routerLink="/rescates">Ver rescates</a>
+  </div>
+</section>
+
+@if (cargando()) {
+  <div class="alert" role="status">
+    <svg class="alert-icon" aria-hidden="true"><use href="#i-info" /></svg>
+    <div>
+      <p class="alert-title">Cargando los casos desde la API...</p>
+      <p class="alert-text">Si el servidor estuvo inactivo, la primera carga puede tardar hasta un minuto.</p>
+    </div>
+  </div>
+} @else if (error()) {
+  <div class="alert alert-danger" role="alert">
+    <svg class="alert-icon" aria-hidden="true"><use href="#i-alert" /></svg>
+    <div>
+      <p class="alert-title">No se pudieron cargar los casos</p>
+      <p class="alert-text">{{ error() }}</p>
+      <p><button type="button" class="btn btn-outline btn-sm" (click)="cargar()">Reintentar</button></p>
+    </div>
+  </div>
+} @else if (rescates().length === 0) {
+  <div class="alert alert-info" role="status">
+    <svg class="alert-icon" aria-hidden="true"><use href="#i-info" /></svg>
+    <div>
+      <p class="alert-title">Todavía no hay casos registrados</p>
+      <p class="alert-text">Use el botón «Reportar un animal» para registrar el primero.</p>
+    </div>
+  </div>
+} @else {
+  @let caso = destacado();
+  <div class="dashboard">
+
+    @if (urgentes().length > 0) {
+      <div class="alert alert-danger dash-alerta" role="alert">
+        <svg class="alert-icon" aria-hidden="true"><use href="#i-alert" /></svg>
+        <div>
+          <p class="alert-title">{{ urgentes().length }} {{ urgentes().length === 1 ? 'caso' : 'casos' }} con urgencia alta</p>
+          <p class="alert-text">El más reciente es {{ caso.titulo }}. Estos casos aparecen primero en la lista de rescates.</p>
+        </div>
+      </div>
+    } @else {
+      <div class="alert alert-success dash-alerta" role="status">
+        <svg class="alert-icon" aria-hidden="true"><use href="#i-info" /></svg>
+        <div>
+          <p class="alert-title">No hay casos con urgencia alta</p>
+          <p class="alert-text">Los casos activos tienen urgencia media o baja.</p>
+        </div>
+      </div>
+    }
+
+    <section class="dash-urgente" aria-labelledby="titulo-urgente">
+      <h2 id="titulo-urgente" class="section-title">{{ urgentes().length > 0 ? 'Caso más urgente' : 'Último caso reportado' }}</h2>
+      <article class="card card-horizontal" [class.card-urgent]="caso.urgencia === 'Alta'" aria-labelledby="caso-destacado">
+        <div class="card-media" [class.is-cat]="caso.categoria === 'Gato'" [class.is-wild]="caso.categoria === 'Silvestre'">
+          <div class="card-badges cluster">
+            <span class="badge" [class]="badgeUrgencia[caso.urgencia]">Urgencia {{ caso.urgencia.toLowerCase() }}</span>
+            <span class="badge" [class]="badgeEstado[caso.estado]">{{ caso.estado }}</span>
+          </div>
+          <svg role="img" [attr.aria-label]="'Ilustración: ' + caso.categoria"><use [attr.href]="icono[caso.categoria]" /></svg>
+        </div>
+        <div class="card-content">
+          <div class="card-body">
+            <div>
+              <h3 class="card-title" id="caso-destacado">{{ caso.titulo }}</h3>
+              <p class="card-subtitle">{{ caso.categoria }} · Caso {{ codigo(caso._id) }}</p>
+            </div>
+            <dl class="card-facts">
+              <div><dt>Ubicación</dt><dd>{{ caso.ubicacion || 'Sin registrar' }}</dd></div>
+              <div><dt>Reportado</dt><dd>{{ fecha(caso._id) | date: 'dd/MM/yyyy HH:mm' }}</dd></div>
+            </dl>
+            <p class="card-text">{{ caso.descripcion }}</p>
+          </div>
+          <div class="card-footer">
+            <a class="btn" [class.btn-danger]="caso.urgencia === 'Alta'" [class.btn-primary]="caso.urgencia !== 'Alta'"
+               [routerLink]="['/rescates', caso._id, 'editar']">Actualizar caso</a>
+            <a class="btn btn-outline" routerLink="/rescates">Ver en la lista</a>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <section class="dash-resumen panel" aria-labelledby="titulo-resumen">
+      <h2 id="titulo-resumen" class="section-title">Estado de los casos</h2>
+      <div class="status-bar" aria-hidden="true">
+        @for (c of conteo(); track c.estado) {
+          <span [class]="segmento[c.estado]" [style.flex-grow]="c.total"></span>
+        }
+      </div>
+      <ul class="status-list">
+        @for (c of conteo(); track c.estado) {
+          <li><span class="badge" [class]="badgeEstado[c.estado]">{{ c.estado }}</span><span class="status-count">{{ c.total }}</span></li>
+        }
+      </ul>
+      <p class="status-total"><span>Total de casos</span><span>{{ rescates().length }}</span></p>
+    </section>
+
+    <section class="dash-recientes" aria-labelledby="titulo-recientes">
+      <div class="section-head">
+        <h2 id="titulo-recientes" class="section-title">Animales en seguimiento</h2>
+        <a routerLink="/rescates">Ver los {{ rescates().length }} casos</a>
+      </div>
+      <div class="cards-grid">
+        @for (r of seguimiento(); track r._id) {
+          <article class="card" [attr.aria-labelledby]="'animal-' + r._id">
+            <div class="card-media" [class.is-cat]="r.categoria === 'Gato'" [class.is-wild]="r.categoria === 'Silvestre'">
+              <div class="card-badges cluster">
+                <span class="badge" [class]="badgeUrgencia[r.urgencia]">Urgencia {{ r.urgencia.toLowerCase() }}</span>
+              </div>
+              <svg role="img" [attr.aria-label]="'Ilustración: ' + r.categoria"><use [attr.href]="icono[r.categoria]" /></svg>
+            </div>
+            <div class="card-body">
+              <div>
+                <h3 class="card-title" [id]="'animal-' + r._id">{{ r.titulo }}</h3>
+                <p class="card-subtitle">{{ r.categoria }} · Caso {{ codigo(r._id) }}</p>
+              </div>
+              <p class="card-text">{{ r.descripcion }}</p>
+              <div><span class="badge" [class]="badgeEstado[r.estado]">{{ r.estado }}</span></div>
+            </div>
+            <div class="card-footer">
+              <a class="btn btn-primary" [routerLink]="['/rescates', r._id, 'editar']">Actualizar estado</a>
+            </div>
+          </article>
+        } @empty {
+          <p>No hay otros casos activos.</p>
+        }
+      </div>
+    </section>
+
+    <section class="dash-acciones panel" aria-labelledby="titulo-acciones">
+      <h2 id="titulo-acciones" class="section-title">Últimos reportes</h2>
+      <ul class="news-list">
+        @for (r of ultimos(); track r._id) {
+          <li class="news-item">
+            <article>
+              <span class="news-date">{{ fecha(r._id) | date: 'dd/MM/yyyy HH:mm' }} · Caso {{ codigo(r._id) }}</span>
+              <h3>{{ r.titulo }}</h3>
+              <p>{{ r.categoria }}, urgencia {{ r.urgencia.toLowerCase() }}. Estado: {{ r.estado }}.</p>
+            </article>
+          </li>
+        }
+      </ul>
+    </section>
+
+  </div>
+}

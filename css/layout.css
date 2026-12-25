@@ -1,0 +1,787 @@
+/* ==========================================================================
+   RESCUEPET · Layout responsivo de las vistas del sistema
+   Archivo: css/layout.css
+   Autor: vgamarra7347
+   Actividad 6 (Unidad 3): Diseño adaptable y layout (Responsive Web Design)
+
+   Este archivo NO redefine componentes: botones, campos, tarjetas, badges
+   y alertas vienen de ui-kit/style.css (Actividad 5). Aquí solo se arma la
+   estructura de las páginas con CSS Grid y Flexbox y se definen los puntos
+   de ruptura. Debe enlazarse DESPUÉS de ui-kit/style.css.
+
+   Enfoque: escritorio primero (desktop-first), con max-width.
+   Puntos de ruptura:
+     - hasta 1023px  tablet: el panel pasa de 3 a 2 columnas
+     - hasta 767px   móvil: menú vertical, todo en una columna,
+                     formulario y tabla al 100% del ancho
+     - hasta 479px   móvil pequeño: menos relleno, botones a todo el ancho
+
+   ÍNDICE
+   1. Estructura general de la página (Grid)
+   2. Cabecera y barra de navegación (Flexbox)
+   3. Encabezado de cada vista
+   4. Panel de inicio / Dashboard (Grid con áreas)
+   5. Resumen de estados (Flexbox)
+   6. Vista Reportar: formulario + panel lateral (Grid)
+   7. Vista Rescates: tabla dentro de una tarjeta
+   8. Pie de página
+   9. Media queries
+   ========================================================================== */
+
+
+/* ==========================================================================
+   1. ESTRUCTURA GENERAL (Grid)
+   Tres filas: cabecera, contenido y pie. La fila del contenido (1fr) se
+   estira para que el pie quede abajo aunque la página tenga poco texto.
+   ========================================================================== */
+.app {
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  min-height: 100vh;
+}
+
+/* Contenedor de las vistas: ancho máximo y márgenes laterales fluidos */
+.wrap {
+  width: 100%;
+  max-width: 76rem;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: var(--space-8);
+  padding-right: var(--space-8);
+}
+
+/* Enlace para saltar al contenido: solo aparece al navegar con Tab */
+.skip-link {
+  position: absolute;
+  top: var(--space-2);
+  left: var(--space-2);
+  z-index: 200;
+  padding: var(--space-2) var(--space-4);
+  border-radius: var(--radius-sm);
+  background-color: var(--color-primary);
+  color: var(--color-on-primary);
+  transform: translateY(-200%);
+}
+
+.skip-link:focus {
+  transform: translateY(0);
+}
+
+
+/* ==========================================================================
+   2. CABECERA Y BARRA DE NAVEGACIÓN (Flexbox)
+   En escritorio la marca va a la izquierda y el menú a la derecha en una
+   sola fila. justify-content: space-between reparte el espacio sobrante.
+   ========================================================================== */
+.app-header {
+  position: sticky;
+  top: 0;
+  z-index: var(--z-header);
+  background-color: var(--color-surface);
+  border-bottom: 1px solid var(--color-border);
+  box-shadow: var(--shadow-sm);
+}
+
+.app-header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-6);
+  min-height: 4.5rem;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  color: var(--color-text);
+  text-decoration: none;
+}
+
+.brand:hover {
+  color: var(--color-text);
+}
+
+.brand-mark {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: var(--radius-md);
+  background-color: var(--color-primary);
+  color: var(--color-on-primary);
+}
+
+.brand-mark svg {
+  width: 1.4rem;
+  height: 1.4rem;
+}
+
+.brand-name {
+  display: block;
+  font-family: var(--font-serif);
+  font-size: var(--fs-md);
+  font-weight: var(--fw-bold);
+  line-height: 1.1;
+}
+
+.brand-sub {
+  display: block;
+  font-size: var(--fs-xs);
+  font-weight: var(--fw-medium);
+  color: var(--color-text-muted);
+}
+
+/* La lista del menú es un contenedor flex en fila */
+.nav-list {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-1);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.nav-link {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: var(--control-height);
+  padding: var(--space-2) var(--space-4);
+  border-radius: var(--radius-md);
+  color: var(--color-text-muted);
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-semibold);
+  text-decoration: none;
+  transition: background-color var(--dur-base) var(--ease-out), color var(--dur-base) var(--ease-out);
+}
+
+.nav-link svg {
+  width: 1.15rem;
+  height: 1.15rem;
+  flex-shrink: 0;
+}
+
+.nav-link:hover {
+  background-color: var(--color-surface-sunken);
+  color: var(--color-text);
+}
+
+.nav-link:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring);
+}
+
+/* Página actual: se marca con aria-current para que también lo anuncie
+   el lector de pantalla, no solo el color */
+.nav-link[aria-current="page"] {
+  background-color: var(--color-primary-soft);
+  color: var(--color-primary-strong);
+}
+
+
+/* ==========================================================================
+   3. ENCABEZADO DE CADA VISTA
+   Texto a la izquierda y acciones a la derecha. Con flex-wrap, si no hay
+   espacio las acciones bajan solas a otra línea.
+   ========================================================================== */
+.app-main {
+  padding-top: var(--space-10);
+  padding-bottom: var(--space-16);
+}
+
+.page-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--space-6);
+  margin-bottom: var(--space-8);
+}
+
+.page-head-text {
+  flex: 1 1 32rem;
+}
+
+.page-head h1 {
+  font-size: var(--fs-xl);
+  margin-top: var(--space-2);
+}
+
+.page-head .lead {
+  margin-top: var(--space-3);
+}
+
+.eyebrow {
+  font-family: var(--font-mono);
+  font-size: var(--fs-xs);
+  font-weight: var(--fw-semibold);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-secondary);
+}
+
+.page-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
+
+.section-title {
+  font-size: var(--fs-md);
+  margin-bottom: var(--space-4);
+}
+
+.section-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-2) var(--space-4);
+  margin-bottom: var(--space-4);
+}
+
+.section-head .section-title {
+  margin-bottom: 0;
+}
+
+/* Panel sencillo para bloques que no son fichas de animales */
+.panel {
+  padding: var(--space-6);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background-color: var(--color-surface);
+}
+
+/* Tarjeta del UI Kit sin el salto al pasar el mouse: se usa en el
+   formulario y en la tabla, que no son elementos para "levantar" */
+.card-static:hover {
+  transform: none;
+  box-shadow: var(--shadow-sm);
+}
+
+
+/* ==========================================================================
+   4. PANEL DE INICIO / DASHBOARD (CSS Grid con áreas)
+   grid-template-areas dibuja el panel como un mapa. En cada punto de
+   ruptura solo se redibuja el mapa; el HTML no cambia de orden.
+   ========================================================================== */
+.dashboard {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-areas:
+    "alerta    alerta    alerta"
+    "urgente   urgente   resumen"
+    "recientes recientes acciones";
+  gap: var(--space-10) var(--space-8);
+  align-items: start;
+}
+
+.dash-alerta    { grid-area: alerta; }
+.dash-urgente   { grid-area: urgente; }
+.dash-resumen   { grid-area: resumen; }
+.dash-recientes { grid-area: recientes; }
+.dash-acciones  { grid-area: acciones; }
+
+/* Las fichas recientes: grilla automática de dos o más columnas */
+.cards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr));
+  gap: var(--space-6);
+}
+
+/* Lista de noticias del refugio (Últimas acciones) */
+.news-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.news-item {
+  padding-top: var(--space-4);
+  padding-bottom: var(--space-4);
+}
+
+.news-item + .news-item {
+  border-top: 1px solid var(--color-border);
+}
+
+.news-item:first-child {
+  padding-top: 0;
+}
+
+.news-item h3 {
+  font-size: var(--fs-base);
+  line-height: var(--lh-snug);
+}
+
+.news-item p {
+  margin-top: var(--space-1);
+  font-size: var(--fs-sm);
+  color: var(--color-text-muted);
+}
+
+.news-date {
+  display: block;
+  margin-bottom: var(--space-1);
+  font-size: var(--fs-xs);
+  font-weight: var(--fw-semibold);
+  color: var(--color-secondary);
+}
+
+
+/* ==========================================================================
+   5. RESUMEN DE ESTADOS (Flexbox)
+   La barra usa flex-grow: cada segmento crece según la cantidad de casos
+   que tiene, así que la proporción se calcula sola.
+   ========================================================================== */
+.status-bar {
+  display: flex;
+  gap: 3px;
+  height: 0.75rem;
+  margin-bottom: var(--space-5);
+  border-radius: var(--radius-pill);
+  overflow: hidden;
+}
+
+.status-bar span {
+  flex-basis: 0;
+}
+
+.seg-rescate     { background-color: var(--color-primary); }
+.seg-veterinaria { background-color: var(--color-secondary); }
+.seg-refugio     { background-color: var(--color-info); }
+.seg-adoptado    { background-color: var(--color-success); }
+
+.status-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.status-list li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding-top: var(--space-3);
+  padding-bottom: var(--space-3);
+}
+
+.status-list li + li {
+  border-top: 1px solid var(--color-border);
+}
+
+.status-count {
+  font-family: var(--font-mono);
+  font-size: var(--fs-md);
+  font-weight: var(--fw-bold);
+}
+
+.status-total {
+  display: flex;
+  justify-content: space-between;
+  margin-top: var(--space-4);
+  padding-top: var(--space-4);
+  border-top: 2px solid var(--color-text);
+  font-weight: var(--fw-bold);
+}
+
+
+/* ==========================================================================
+   6. VISTA REPORTAR: FORMULARIO + PANEL LATERAL (Grid)
+   El formulario ocupa dos tercios y la guía lateral un tercio.
+   ========================================================================== */
+.report-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  gap: var(--space-8);
+  align-items: start;
+}
+
+.report-card .card-body {
+  padding: var(--space-8);
+}
+
+.report-aside {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+  position: sticky;
+  top: 6.5rem;
+}
+
+.steps {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: paso;
+}
+
+.steps li {
+  display: grid;
+  grid-template-columns: 2rem 1fr;
+  gap: var(--space-3);
+  padding-top: var(--space-3);
+  padding-bottom: var(--space-3);
+  font-size: var(--fs-sm);
+  counter-increment: paso;
+}
+
+.steps li::before {
+  content: counter(paso);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 50%;
+  background-color: var(--color-primary-soft);
+  color: var(--color-primary-strong);
+  font-weight: var(--fw-bold);
+}
+
+.steps strong {
+  display: block;
+}
+
+.steps span {
+  color: var(--color-text-muted);
+}
+
+.form-note {
+  font-size: var(--fs-sm);
+  color: var(--color-text-muted);
+}
+
+
+/* ==========================================================================
+   7. VISTA RESCATES: TABLA DENTRO DE UNA TARJETA
+   La tabla toma la clase .card del UI Kit como contenedor. En escritorio
+   es una tabla normal; en móvil cada fila se convierte en un bloque.
+   ========================================================================== */
+.table-card-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: var(--space-5) var(--space-6);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.table-card-head h2 {
+  font-size: var(--fs-md);
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--fs-sm);
+}
+
+.table th,
+.table td {
+  padding: var(--space-4) var(--space-6);
+  text-align: left;
+  vertical-align: middle;
+}
+
+.table thead th {
+  background-color: var(--color-surface-sunken);
+  font-size: var(--fs-xs);
+  font-weight: var(--fw-semibold);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.table tbody tr + tr td {
+  border-top: 1px solid var(--color-border);
+}
+
+.table tbody tr:hover td {
+  background-color: var(--color-bg);
+}
+
+.case-id {
+  font-family: var(--font-mono);
+  font-weight: var(--fw-semibold);
+  color: var(--color-primary);
+}
+
+.animal-name {
+  display: block;
+  font-weight: var(--fw-semibold);
+}
+
+.animal-type {
+  display: block;
+  color: var(--color-text-muted);
+}
+
+.table-card-foot {
+  max-width: none;
+  padding: var(--space-4) var(--space-6);
+  border-top: 1px solid var(--color-border);
+  background-color: var(--color-surface-sunken);
+  font-size: var(--fs-sm);
+  color: var(--color-text-muted);
+}
+
+.rescues-layout {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+}
+
+/* min-width: 0 evita que la tabla estire la tarjeta más allá de la pantalla */
+.rescues-layout > * {
+  min-width: 0;
+}
+
+
+/* ==========================================================================
+   8. PIE DE PÁGINA
+   ========================================================================== */
+.app-footer {
+  border-top: 1px solid var(--color-border);
+  background-color: var(--color-surface-sunken);
+}
+
+.app-footer-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2) var(--space-6);
+  padding-top: var(--space-6);
+  padding-bottom: var(--space-6);
+  font-size: var(--fs-sm);
+  color: var(--color-text-muted);
+}
+
+
+/* ==========================================================================
+   9. MEDIA QUERIES
+   ========================================================================== */
+
+/* --- Tablet (hasta 1023px) ---------------------------------------------- */
+@media (max-width: 1023px) {
+  .wrap {
+    padding-left: var(--space-6);
+    padding-right: var(--space-6);
+  }
+
+  /* El panel pasa a dos columnas: el caso urgente ocupa toda la fila
+     y debajo quedan el resumen y las últimas acciones lado a lado */
+  .dashboard {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-areas:
+      "alerta    alerta"
+      "urgente   urgente"
+      "resumen   acciones"
+      "recientes recientes";
+    gap: var(--space-8) var(--space-6);
+  }
+
+  /* El formulario toma todo el ancho y la guía pasa debajo */
+  .report-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .report-aside {
+    position: static;
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+
+  .report-aside > * {
+    flex: 1 1 18rem;
+  }
+
+  /* Tabla en tablet: menos relleno y badges que pueden partir línea */
+  .table th,
+  .table td {
+    padding: var(--space-3);
+  }
+
+  .table .badge {
+    white-space: normal;
+  }
+}
+
+/* --- Móvil (menos de 768px) -------------------------------------------- */
+@media (max-width: 767px) {
+  /* La cabecera deja de ser fija: con el menú vertical ocuparía
+     demasiado alto de la pantalla */
+  .app-header {
+    position: static;
+  }
+
+  /* Marca arriba y menú debajo, ambos a todo el ancho */
+  .app-header-inner {
+    flex-direction: column;
+    align-items: stretch;
+    gap: var(--space-3);
+    padding-top: var(--space-4);
+    padding-bottom: var(--space-4);
+  }
+
+  /* Menú de navegación en vertical */
+  .nav-list {
+    flex-direction: column;
+    align-items: stretch;
+    gap: var(--space-1);
+  }
+
+  .nav-link {
+    width: 100%;
+    padding-left: var(--space-3);
+    padding-right: var(--space-3);
+    font-size: var(--fs-base);
+  }
+
+  .app-main {
+    padding-top: var(--space-6);
+    padding-bottom: var(--space-12);
+  }
+
+  .page-head {
+    margin-bottom: var(--space-6);
+  }
+
+  .page-head-text {
+    flex-basis: 100%;
+  }
+
+  .page-actions {
+    width: 100%;
+  }
+
+  .page-actions .btn {
+    flex: 1 1 12rem;
+  }
+
+  /* Dashboard en una sola columna, en orden de prioridad */
+  .dashboard {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      "alerta"
+      "urgente"
+      "resumen"
+      "recientes"
+      "acciones";
+    gap: var(--space-8);
+  }
+
+  .report-aside {
+    flex-direction: column;
+  }
+
+  .report-aside > * {
+    flex-basis: auto;
+  }
+
+  /* Formulario al 100% del ancho, con menos relleno interno */
+  .report-card .card-body {
+    padding: var(--space-5);
+  }
+
+  .form-actions .btn {
+    flex: 1 1 100%;
+  }
+
+  /* Tabla al 100%: cada fila se vuelve un bloque y cada celda muestra
+     su encabezado con el atributo data-label. Así no hay scroll lateral */
+  .table thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+
+  .table,
+  .table tbody,
+  .table tr,
+  .table td {
+    display: block;
+    width: 100%;
+  }
+
+  .table tbody tr {
+    padding: var(--space-4) var(--space-5);
+  }
+
+  .table tbody tr + tr {
+    border-top: 1px solid var(--color-border);
+  }
+
+  .table tbody tr + tr td {
+    border-top: 0;
+  }
+
+  .table td {
+    display: grid;
+    grid-template-columns: 7rem minmax(0, 1fr);
+    gap: var(--space-3);
+    align-items: center;
+    padding: var(--space-1) 0;
+  }
+
+  .table td::before {
+    content: attr(data-label);
+    font-size: var(--fs-xs);
+    font-weight: var(--fw-semibold);
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--color-text-muted);
+  }
+
+  .table td > * {
+    justify-self: start;
+  }
+
+  .table tbody tr:hover td {
+    background-color: transparent;
+  }
+
+  .table-card-head {
+    padding: var(--space-4) var(--space-5);
+  }
+
+  .table-card-foot {
+    padding: var(--space-4) var(--space-5);
+  }
+
+  .app-footer-inner {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+/* --- Móvil pequeño (hasta 479px) --------------------------------------- */
+@media (max-width: 479px) {
+  .wrap {
+    padding-left: var(--space-4);
+    padding-right: var(--space-4);
+  }
+
+  .page-head h1 {
+    font-size: var(--fs-lg);
+  }
+
+  .panel {
+    padding: var(--space-5);
+  }
+
+  .table td {
+    grid-template-columns: 6rem minmax(0, 1fr);
+  }
+}

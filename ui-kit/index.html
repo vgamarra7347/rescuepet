@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="RescuePet UI: librería de componentes en CSS3 puro para el Sistema de Gestión de Rescate y Adopción Animal RescuePet.">
+  <title>RescuePet UI · Design System de RescuePet</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ================================================================
+       SPRITE DE ÍCONOS SVG
+       Se definen una sola vez y se reutilizan con <use href="#id">.
+       ================================================================ -->
+  <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <symbol id="i-paw" viewBox="0 0 24 24">
+      <ellipse cx="5.5" cy="10" rx="2.2" ry="2.8" fill="currentColor"/>
+      <ellipse cx="9.5" cy="5.6" rx="2.2" ry="2.9" fill="currentColor"/>
+      <ellipse cx="14.5" cy="5.6" rx="2.2" ry="2.9" fill="currentColor"/>
+      <ellipse cx="18.5" cy="10" rx="2.2" ry="2.8" fill="currentColor"/>
+      <path d="M12 11.5c-3 0-6 3.6-6 6.3 0 1.8 1.4 2.7 3 2.7 1.3 0 2-.6 3-.6s1.7.6 3 .6c1.6 0 3-.9 3-2.7 0-2.7-3-6.3-6-6.3z" fill="currentColor"/>
+    </symbol>
+    <symbol id="i-dog" viewBox="0 0 120 120">
+      <g fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M38 36Q60 24 82 36Q92 50 90 70Q88 96 60 100Q32 96 30 70Q28 50 38 36Z"/>
+        <path d="M38 37Q20 34 16 56Q14 72 26 74Q31 60 34 48"/>
+        <path d="M82 37Q100 34 104 56Q106 72 94 74Q89 60 86 48"/>
+        <ellipse cx="60" cy="80" rx="14" ry="11"/>
+        <path d="M60 79v6M60 85q-5 5-10 1M60 85q5 5 10 1"/>
+      </g>
+      <circle cx="48" cy="60" r="3.6" fill="currentColor"/>
+      <circle cx="72" cy="60" r="3.6" fill="currentColor"/>
+      <ellipse cx="60" cy="75" rx="5.5" ry="3.8" fill="currentColor"/>
+    </symbol>
+    <symbol id="i-cat" viewBox="0 0 120 120">
+      <g fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M30 50L34 18L52 34Q60 32 68 34L86 18L90 50Q96 62 92 76Q84 100 60 102Q36 100 28 76Q24 62 30 50Z"/>
+        <path d="M60 80q0 7-8 7M60 80q0 7 8 7"/>
+        <path d="M18 72l22 3M18 83l22-3M102 72l-22 3M102 83l-22-3"/>
+      </g>
+      <ellipse cx="46" cy="62" rx="3.4" ry="4.4" fill="currentColor"/>
+      <ellipse cx="74" cy="62" rx="3.4" ry="4.4" fill="currentColor"/>
+      <path d="M55 74h10l-5 6z" fill="currentColor"/>
+    </symbol>
+    <symbol id="i-alert" viewBox="0 0 24 24">
+      <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M10.3 3.9L2.4 17.5a2 2 0 0 0 1.7 3h15.8a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/>
+        <path d="M12 9v4M12 17h.01"/>
+      </g>
+    </symbol>
+    <symbol id="i-check" viewBox="0 0 24 24">
+      <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="12" cy="12" r="9.5"/>
+        <path d="M8 12.5l2.8 2.8L16.5 9.5"/>
+      </g>
+    </symbol>
+    <symbol id="i-info" viewBox="0 0 24 24">
+      <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="12" cy="12" r="9.5"/>
+        <path d="M12 11v5.5M12 7.5h.01"/>
+      </g>
+    </symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24">
+      <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="12" cy="12" r="9.5"/>
+        <path d="M12 7v5l3 2"/>
+      </g>
+    </symbol>
+    <symbol id="i-x" viewBox="0 0 24 24">
+      <path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24">
+      <path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24">
+      <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 21s-7-6.1-7-11.5a7 7 0 0 1 14 0C19 14.9 12 21 12 21z"/>
+        <circle cx="12" cy="9.5" r="2.5"/>
+      </g>
+    </symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24">
+      <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M4 7h16M10 11v6M14 11v6M6 7l1 12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-12M9 7V4h6v3"/>
+      </g>
+    </symbol>
+  </svg>
+
+  <a class="ds-skip" href="#contenido">Saltar al contenido</a>
+
+  <!-- ================================================================
+       CABECERA
+       ================================================================ -->
+  <header class="ds-header">
+    <div class="container ds-header-inner">
+      <a class="ds-brand" href="#inicio" aria-label="RescuePet UI, ir al inicio">
+        <span class="ds-brand-mark"><svg aria-hidden="true"><use href="#i-paw"/></svg></span>
+        <span>
+          <span class="ds-brand-name">RescuePet UI</span>
+          <span class="ds-brand-sub">Rescate y Adopción Animal</span>
+        </span>
+      </a>
+      <span class="ds-version">v1.0 · CSS3 puro</span>
+    </div>
+  </header>
+
+  <!-- ================================================================
+       INTRODUCCIÓN
+       ================================================================ -->
+  <section class="container ds-intro" id="inicio" aria-labelledby="titulo-inicio">
+    <p class="ds-eyebrow">Unidad 3 · Actividad 5 · Design System</p>
+    <h1 id="titulo-inicio">Las piezas con las que se arma cada pantalla del sistema</h1>
+    <p class="lead">Botones, campos, fichas de animales, etiquetas de urgencia y alertas para las vistas de RescuePet, escritos en CSS3 sin frameworks. Cada componente toma sus colores, tamaños y espacios de las variables definidas en <code>:root</code>.</p>
+    <div class="cluster">
+      <a class="btn btn-primary btn-lg" href="#botones">Ver componentes</a>
+      <a class="btn btn-outline btn-lg" href="README.md">Guía de uso</a>
+      <a class="btn btn-ghost btn-lg" href="../index.html">Volver a RescuePet</a>
+    </div>
+    <p class="ds-intro-meta">Archivos: <code>ui-kit/index.html</code> y <code>ui-kit/style.css</code>. Sin dependencias externas.</p>
+  </section>
+
+  <div class="container ds-layout">
+
+    <!-- Índice de secciones -->
+    <nav class="ds-nav" aria-label="Secciones del catálogo">
+      <p class="ds-nav-title">Contenido</p>
+      <ol role="list">
+        <li><a href="#fundamentos">Fundamentos</a></li>
+        <li><a href="#tipografia">Tipografía</a></li>
+        <li><a href="#botones">Botones</a></li>
+        <li><a href="#formularios">Formularios</a></li>
+        <li><a href="#tarjetas">Tarjetas</a></li>
+        <li><a href="#badges">Badges</a></li>
+        <li><a href="#alertas">Alertas</a></li>
+      </ol>
+    </nav>
+
+    <main id="contenido">
+
+      <!-- ============================================================
+           01 FUNDAMENTOS: COLORES Y MODELO DE CAJAS
+           ============================================================ -->
+      <section class="ds-section" id="fundamentos" aria-labelledby="t-fundamentos">
+        <header class="ds-section-head">
+          <p class="ds-eyebrow">01 · Fundamentos</p>
+          <h2 id="t-fundamentos">Paleta corporativa</h2>
+          <p>Cada color es una variable. Para cambiar el tono principal de todo el sistema basta con editar <code>--color-primary</code>.</p>
+        </header>
+
+        <div class="ds-group">
+          <h3 class="ds-subtitle">Marca</h3>
+          <div class="grid-auto ds-swatches">
+            <div class="ds-swatch"><div class="ds-swatch-chip" style="--swatch: var(--color-primary)"></div><strong>Primario</strong><code>--color-primary</code><span>#0D556C</span></div>
+            <div class="ds-swatch"><div class="ds-swatch-chip" style="--swatch: var(--color-primary-strong)"></div><strong>Primario fuerte</strong><code>--color-primary-strong</code><span>#004256</span></div>
+            <div class="ds-swatch"><div class="ds-swatch-chip" style="--swatch: var(--color-secondary)"></div><strong>Secundario</strong><code>--color-secondary</code><span>#9D5126</span></div>
+            <div class="ds-swatch"><div class="ds-swatch-chip" style="--swatch: var(--color-primary-soft)"></div><strong>Primario suave</strong><code>--color-primary-soft</code><span>#D7ECF5</span></div>
+          </div>
+        </div>
+
+        <div class="ds-group">
+          <h3 class="ds-subtitle">Estados</h3>
+          <div class="grid-auto ds-swatches">
+            <div class="ds-swatch"><div class="ds-swatch-chip" style="--swatch: var(--color-success)"></div><strong>Éxito</strong><code>--color-success</code><span>#21763C</span></div>
+            <div class="ds-swatch"><div class="ds-swatch-chip" style="--swatch: var(--color-warning)"></div><strong>Advertencia</strong><code>--color-warning</code><span>#EBAA2D</span></div>
+            <div class="ds-swatch"><div class="ds-swatch-chip" style="--swatch: var(--color-danger)"></div><strong>Error / peligro</strong><code>--color-danger</code><span>#BE2323</span></div>
+            <div class="ds-swatch"><div class="ds-swatch-chip" style="--swatch: var(--color-info)"></div><strong>Información</strong><code>--color-info</code><span>#3464A0</span></div>
+          </div>
+        </div>
+
+        <div class="ds-group">
+          <h3 class="ds-subtitle">Neutros</h3>
+          <div class="grid-auto ds-swatches">
+            <div class="ds-swatch"><div class="ds-swatch-chip" style="--swatch: var(--color-text)"></div><strong>Texto</strong><code>--color-text</code><span>#1A222B</span></div>
+            <div class="ds-swatch"><div class="ds-swatch-chip" style="--swatch: var(--color-text-muted)"></div><strong>Texto secundario</strong><code>--color-text-muted</code><span>#4D5660</span></div>
+            <div class="ds-swatch"><div class="ds-swatch-chip" style="--swatch: var(--color-border)"></div><strong>Borde</strong><code>--color-border</code><span>#DFDAD2</span></div>
+            <div class="ds-swatch"><div class="ds-swatch-chip" style="--swatch: var(--color-bg)"></div><strong>Fondo</strong><code>--color-bg</code><span>#FAF6F1</span></div>
+          </div>
+        </div>
+
+        <div class="ds-group">
+          <h3 class="ds-subtitle">Modelo de cajas</h3>
+          <div class="ds-demo ds-boxes">
+            <div class="ds-ruler" aria-hidden="true"></div>
+            <div class="ds-box"><strong>border-box</strong><br>width: 15rem + padding + borde. Mide 15rem.</div>
+            <div class="ds-box is-content-box"><strong>content-box</strong><br>Mismo CSS, pero el padding y el borde se suman: se pasa de la regla.</div>
+          </div>
+          <pre class="ds-code"><code>*, *::before, *::after {
+  box-sizing: border-box;
+}</code></pre>
+        </div>
+      </section>
+
+      <!-- ============================================================
+           02 TIPOGRAFÍA
+           ============================================================ -->
+      <section class="ds-section" id="tipografia" aria-labelledby="t-tipografia">
+        <header class="ds-section-head">
+          <p class="ds-eyebrow">02 · Tipografía</p>
+          <h2 id="t-tipografia">Escala tipográfica</h2>
+          <p>Títulos en serif y texto en la fuente del sistema. Los tamaños siguen una escala de 1.25 para que cada nivel se distinga del siguiente.</p>
+        </header>
+
+        <div class="ds-demo">
+          <div class="ds-type-row"><span>.h1 · --fs-2xl</span><p class="h1">Rescates de la semana</p></div>
+          <div class="ds-type-row"><span>.h2 · --fs-xl</span><p class="h2">Casos en Portoviejo</p></div>
+          <div class="ds-type-row"><span>.h3 · --fs-lg</span><p class="h3">Ficha de Canela</p></div>
+          <div class="ds-type-row"><span>.h4 · --fs-md</span><p class="h4">Historial veterinario</p></div>
+          <div class="ds-type-row"><span>.lead</span><p class="lead">Texto de apoyo bajo un título principal.</p></div>
+          <div class="ds-type-row"><span>body · --fs-base</span><p>Perra mestiza encontrada cerca del mercado central con una herida en la pata trasera izquierda. Se mueve con dificultad pero acepta comida.</p></div>
+          <div class="ds-type-row"><span>small · --fs-sm</span><p class="text-small text-muted">Reportado por un vecino el 9 de diciembre a las 07:40.</p></div>
+          <div class="ds-type-row"><span>code · --font-mono</span><p><code>Caso #003</code></p></div>
+        </div>
+      </section>
+
+      <!-- ============================================================
+           03 BOTONES
+           ============================================================ -->
+      <section class="ds-section" id="botones" aria-labelledby="t-botones">
+        <header class="ds-section-head">
+          <p class="ds-eyebrow">03 · Botones</p>
+          <h2 id="t-botones">Botones</h2>
+          <p>Clase base <code>.btn</code> más un modificador de color. Pase el mouse para ver <code>:hover</code> y recorra con la tecla Tab para ver <code>:focus-visible</code>.</p>
+        </header>
+
+        <div class="ds-demo">
+          <div class="ds-group">
+            <h3 class="ds-subtitle">Variantes</h3>
+            <div class="cluster">
+              <button type="button" class="btn btn-primary">Registrar rescate</button>
+              <button type="button" class="btn btn-secondary">Asignar voluntario</button>
+              <button type="button" class="btn btn-danger"><svg aria-hidden="true"><use href="#i-trash"/></svg>Eliminar caso</button>
+              <button type="button" class="btn btn-outline">Ver historial</button>
+              <button type="button" class="btn btn-ghost">Cancelar</button>
+            </div>
+          </div>
+
+          <div class="ds-group">
+            <h3 class="ds-subtitle">Tamaños</h3>
+            <div class="cluster">
+              <button type="button" class="btn btn-primary btn-sm">Pequeño</button>
+              <button type="button" class="btn btn-primary">Normal</button>
+              <button type="button" class="btn btn-primary btn-lg"><svg aria-hidden="true"><use href="#i-plus"/></svg>Nuevo reporte</button>
+            </div>
+          </div>
+
+          <div class="ds-group">
+            <h3 class="ds-subtitle">Deshabilitados</h3>
+            <div class="cluster">
+              <button type="button" class="btn btn-primary" disabled>Registrar rescate</button>
+              <button type="button" class="btn btn-secondary" disabled>Asignar voluntario</button>
+              <button type="button" class="btn btn-danger" disabled>Eliminar caso</button>
+            </div>
+          </div>
+        </div>
+
+        <pre class="ds-code"><code>&lt;button class="btn btn-primary"&gt;Registrar rescate&lt;/button&gt;
+&lt;button class="btn btn-secondary"&gt;Asignar voluntario&lt;/button&gt;
+&lt;button class="btn btn-danger"&gt;Eliminar caso&lt;/button&gt;</code></pre>
+      </section>
+
+      <!-- ============================================================
+           04 FORMULARIOS
+           ============================================================ -->
+      <section class="ds-section" id="formularios" aria-labelledby="t-formularios">
+        <header class="ds-section-head">
+          <p class="ds-eyebrow">04 · Formularios</p>
+          <h2 id="t-formularios">Formulario de reporte de casos</h2>
+          <p>Son los campos de <code>reportar.html</code> con el estilo del kit. Todos usan <code>.form-control</code>; al hacer clic aparece un sombreado de color y la etiqueta del campo activo cambia de color gracias a <code>:has()</code>.</p>
+        </header>
+
+        <div class="ds-demo">
+          <form class="form" action="#" aria-describedby="nota-form">
+            <p id="nota-form" class="form-help">Los campos con <span class="required">*</span> son obligatorios.</p>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label" for="reportante">Nombre de quien reporta <span class="required" aria-hidden="true">*</span></label>
+                <input class="form-control" type="text" id="reportante" name="reportante" placeholder="Ej. María Zambrano" autocomplete="name" required>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="telefono">Teléfono de contacto del reportante <span class="required" aria-hidden="true">*</span></label>
+                <input class="form-control" type="tel" id="telefono" name="telefono" value="09 87" aria-invalid="true" aria-describedby="telefono-error" autocomplete="tel" required>
+                <p class="form-error" id="telefono-error"><svg width="16" height="16" aria-hidden="true"><use href="#i-alert"/></svg>Ingrese un celular de 10 dígitos, por ejemplo 0999999999.</p>
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label" for="especie">Tipo de animal <span class="required" aria-hidden="true">*</span></label>
+                <select class="form-control" id="especie" name="especie" required>
+                  <option value="">Seleccione una opción</option>
+                  <option value="perro">Perro</option>
+                  <option value="gato">Gato</option>
+                  <option value="otro">Otro</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="urgencia">Nivel de urgencia <span class="required" aria-hidden="true">*</span></label>
+                <select class="form-control" id="urgencia" name="urgencia" aria-describedby="urgencia-ayuda" required>
+                  <option value="alta">Alta: herido o en peligro inmediato</option>
+                  <option value="media" selected>Media: enfermo o desnutrido</option>
+                  <option value="baja">Baja: sano, sin hogar</option>
+                </select>
+                <p class="form-help" id="urgencia-ayuda">La urgencia define el orden en que se asignan los equipos.</p>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="ubicacion">Ubicación exacta del incidente</label>
+              <input class="form-control" type="text" id="ubicacion" name="ubicacion" placeholder="Ej. Calle 5 y Av. Metropolitana">
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="descripcion">Descripción física y estado de salud aparente</label>
+              <textarea class="form-control" id="descripcion" name="descripcion" placeholder="Describa el color, tamaño y si presenta heridas visibles..."></textarea>
+            </div>
+
+            <div class="form-row">
+              <fieldset class="form-fieldset">
+                <legend class="form-label">¿Puede quedarse con el animal hasta que llegue el equipo?</legend>
+                <label class="form-check"><input type="radio" name="espera" value="si" checked> Sí, puedo esperar</label>
+                <label class="form-check"><input type="radio" name="espera" value="no"> No puedo quedarme</label>
+              </fieldset>
+              <div class="form-group">
+                <label class="form-label" for="codigo">Código del caso</label>
+                <input class="form-control" type="text" id="codigo" value="Se genera al enviar" disabled>
+                <label class="form-check"><input type="checkbox" name="herido" checked> El animal presenta heridas</label>
+              </div>
+            </div>
+
+            <div class="form-actions">
+              <button type="button" class="btn btn-primary">Enviar reporte</button>
+              <button type="reset" class="btn btn-ghost">Limpiar</button>
+            </div>
+          </form>
+        </div>
+
+        <pre class="ds-code"><code>&lt;div class="form-group"&gt;
+  &lt;label class="form-label" for="especie"&gt;Especie&lt;/label&gt;
+  &lt;select class="form-control" id="especie"&gt;...&lt;/select&gt;
+&lt;/div&gt;</code></pre>
+      </section>
+
+      <!-- ============================================================
+           05 TARJETAS
+           ============================================================ -->
+      <section class="ds-section" id="tarjetas" aria-labelledby="t-tarjetas">
+        <header class="ds-section-head">
+          <p class="ds-eyebrow">05 · Tarjetas</p>
+          <h2 id="t-tarjetas">Fichas de animales</h2>
+          <p>La tarjeta <code>.card</code> combina sombra, bordes redondeados y una ficha con los datos del animal. El caso más urgente usa la variante horizontal <code>.card-horizontal</code>.</p>
+        </header>
+
+        <div class="ds-demo-plain stack" style="--stack-gap: var(--space-6)">
+
+          <!-- Caso destacado -->
+          <article class="card card-horizontal card-urgent" aria-labelledby="animal-canela">
+            <div class="card-media">
+              <div class="card-badges cluster" style="--cluster-gap: var(--space-2)">
+                <span class="badge badge-alta">Urgencia alta</span>
+                <span class="badge badge-en-rescate">En rescate</span>
+              </div>
+              <svg role="img" aria-label="Ilustración de un perro"><use href="#i-dog"/></svg>
+            </div>
+            <div class="card-content">
+              <div class="card-body">
+                <div>
+                  <h3 class="card-title" id="animal-canela">Canela</h3>
+                  <p class="card-subtitle">Perra mestiza · Caso #003</p>
+                </div>
+                <dl class="card-facts">
+                  <div><dt>Edad aprox.</dt><dd>2 años</dd></div>
+                  <div><dt>Sexo</dt><dd>Hembra</dd></div>
+                  <div><dt>Ubicación</dt><dd>Ciudadela Universitaria</dd></div>
+                  <div><dt>Reportado</dt><dd>Hace 40 min</dd></div>
+                </dl>
+                <p class="card-text">Herida en la pata trasera izquierda. Un vecino la mantiene a la sombra mientras llega el equipo.</p>
+              </div>
+              <div class="card-footer">
+                <button type="button" class="btn btn-danger">Enviar equipo ahora</button>
+                <button type="button" class="btn btn-outline">Ver ficha</button>
+              </div>
+            </div>
+          </article>
+
+          <div class="grid-auto">
+            <article class="card" aria-labelledby="animal-tomas">
+              <div class="card-media is-cat">
+                <div class="card-badges cluster" style="--cluster-gap: var(--space-2)">
+                  <span class="badge badge-media">Urgencia media</span>
+                </div>
+                <svg role="img" aria-label="Ilustración de un gato"><use href="#i-cat"/></svg>
+              </div>
+              <div class="card-body">
+                <div>
+                  <h3 class="card-title" id="animal-tomas">Tomás</h3>
+                  <p class="card-subtitle">Gato común · Caso #004</p>
+                </div>
+                <dl class="card-facts">
+                  <div><dt>Edad aprox.</dt><dd>6 meses</dd></div>
+                  <div><dt>Sexo</dt><dd>Macho</dd></div>
+                </dl>
+                <p class="card-text">Llegó deshidratado. Recibe suero y control dos veces al día.</p>
+                <div><span class="badge badge-veterinaria">En atención veterinaria</span></div>
+              </div>
+              <div class="card-footer">
+                <button type="button" class="btn btn-primary">Actualizar estado</button>
+              </div>
+            </article>
+
+            <article class="card" aria-labelledby="animal-lucero">
+              <div class="card-media">
+                <div class="card-badges cluster" style="--cluster-gap: var(--space-2)">
+                  <span class="badge badge-baja">Urgencia baja</span>
+                </div>
+                <svg role="img" aria-label="Ilustración de un perro"><use href="#i-dog"/></svg>
+              </div>
+              <div class="card-body">
+                <div>
+                  <h3 class="card-title" id="animal-lucero">Lucero</h3>
+                  <p class="card-subtitle">Perro mestizo · Caso #001</p>
+                </div>
+                <dl class="card-facts">
+                  <div><dt>Edad aprox.</dt><dd>5 años</dd></div>
+                  <div><dt>Sexo</dt><dd>Macho</dd></div>
+                </dl>
+                <p class="card-text">Rescatado en la Av. Circunvalación. Ya se recuperó, está vacunado y es tranquilo con niños.</p>
+                <div><span class="badge badge-refugio">En refugio</span></div>
+              </div>
+              <div class="card-footer">
+                <button type="button" class="btn btn-secondary">Iniciar adopción</button>
+              </div>
+            </article>
+
+            <article class="card" aria-labelledby="animal-mora">
+              <div class="card-media is-adopted">
+                <div class="card-badges cluster" style="--cluster-gap: var(--space-2)">
+                  <span class="badge badge-adoptado">Adoptada</span>
+                </div>
+                <svg role="img" aria-label="Ilustración de una gata"><use href="#i-cat"/></svg>
+              </div>
+              <div class="card-body">
+                <div>
+                  <h3 class="card-title" id="animal-mora">Mora</h3>
+                  <p class="card-subtitle">Gata carey · Caso #002</p>
+                </div>
+                <dl class="card-facts">
+                  <div><dt>Edad aprox.</dt><dd>3 años</dd></div>
+                  <div><dt>Sexo</dt><dd>Hembra</dd></div>
+                </dl>
+                <p class="card-text">Rescatada en el Barrio Central y adoptada por una familia. Seguimiento a los 30 días.</p>
+              </div>
+              <div class="card-footer">
+                <button type="button" class="btn btn-outline" aria-disabled="true">Caso cerrado</button>
+              </div>
+            </article>
+          </div>
+        </div>
+
+        <pre class="ds-code"><code>&lt;article class="card"&gt;
+  &lt;div class="card-media"&gt;...&lt;/div&gt;
+  &lt;div class="card-body"&gt;
+    &lt;h3 class="card-title"&gt;Lucero&lt;/h3&gt;
+    &lt;dl class="card-facts"&gt;...&lt;/dl&gt;
+  &lt;/div&gt;
+  &lt;div class="card-footer"&gt;...&lt;/div&gt;
+&lt;/article&gt;</code></pre>
+      </section>
+
+      <!-- ============================================================
+           06 BADGES
+           ============================================================ -->
+      <section class="ds-section" id="badges" aria-labelledby="t-badges">
+        <header class="ds-section-head">
+          <p class="ds-eyebrow">06 · Badges</p>
+          <h2 id="t-badges">Etiquetas de urgencia y estado</h2>
+          <p>Indican de un vistazo qué tan grave es un caso y en qué etapa está. El punto de color acompaña al texto para que la información no dependa solo del color.</p>
+        </header>
+
+        <div class="ds-demo">
+          <div class="ds-group">
+            <h3 class="ds-subtitle">Urgencia del caso</h3>
+            <div class="cluster">
+              <span class="badge badge-alta">Alta</span>
+              <span class="badge badge-media">Media</span>
+              <span class="badge badge-baja">Baja</span>
+            </div>
+          </div>
+          <div class="ds-group">
+            <h3 class="ds-subtitle">Estado del caso</h3>
+            <div class="cluster">
+              <span class="badge badge-reportado">Reportado</span>
+              <span class="badge badge-en-rescate">En rescate</span>
+              <span class="badge badge-veterinaria">En atención veterinaria</span>
+              <span class="badge badge-refugio">En refugio</span>
+              <span class="badge badge-adoptado">Adoptado</span>
+            </div>
+          </div>
+          <div class="ds-group">
+            <h3 class="ds-subtitle">Variante de contorno</h3>
+            <div class="cluster">
+              <span class="badge badge-alta badge-outline">Alta</span>
+              <span class="badge badge-media badge-outline">Media</span>
+              <span class="badge badge-baja badge-outline">Baja</span>
+            </div>
+          </div>
+        </div>
+
+        <pre class="ds-code"><code>&lt;span class="badge badge-alta"&gt;Alta&lt;/span&gt;
+&lt;span class="badge badge-en-rescate"&gt;En rescate&lt;/span&gt;</code></pre>
+      </section>
+
+      <!-- ============================================================
+           07 ALERTAS
+           ============================================================ -->
+      <section class="ds-section" id="alertas" aria-labelledby="t-alertas">
+        <header class="ds-section-head">
+          <p class="ds-eyebrow">07 · Alertas</p>
+          <h2 id="t-alertas">Mensajes del sistema</h2>
+          <p>Las alertas críticas llevan <code>role="alert"</code> para que el lector de pantalla las anuncie de inmediato; el resto usa <code>role="status"</code>.</p>
+        </header>
+
+        <div class="ds-demo stack">
+          <div class="alert alert-danger" role="alert">
+            <svg class="alert-icon" aria-hidden="true"><use href="#i-alert"/></svg>
+            <div>
+              <p class="alert-title">Caso sin equipo asignado</p>
+              <p class="alert-text">Canela (urgencia alta) lleva 40 minutos esperando. Asigne un equipo desde la ficha del caso.</p>
+            </div>
+            <button type="button" class="alert-close" aria-label="Cerrar alerta"><svg aria-hidden="true"><use href="#i-x"/></svg></button>
+          </div>
+
+          <div class="alert alert-warning" role="status">
+            <svg class="alert-icon" aria-hidden="true"><use href="#i-clock"/></svg>
+            <div>
+              <p class="alert-title">Vacunas por vencer</p>
+              <p class="alert-text">Tres animales del refugio necesitan refuerzo antes del viernes.</p>
+            </div>
+            <button type="button" class="alert-close" aria-label="Cerrar alerta"><svg aria-hidden="true"><use href="#i-x"/></svg></button>
+          </div>
+
+          <div class="alert alert-success" role="status">
+            <svg class="alert-icon" aria-hidden="true"><use href="#i-check"/></svg>
+            <div>
+              <p class="alert-title">Adopción registrada</p>
+              <p class="alert-text">Mora ya tiene hogar. Se programó la visita de seguimiento.</p>
+            </div>
+            <button type="button" class="alert-close" aria-label="Cerrar alerta"><svg aria-hidden="true"><use href="#i-x"/></svg></button>
+          </div>
+
+          <div class="alert" role="status">
+            <svg class="alert-icon" aria-hidden="true"><use href="#i-info"/></svg>
+            <div>
+              <p class="alert-title">Jornada de adopción masiva</p>
+              <p class="alert-text">Este fin de semana habrá una feria presencial con los perros y gatos listos para un nuevo hogar.</p>
+            </div>
+            <button type="button" class="alert-close" aria-label="Cerrar alerta"><svg aria-hidden="true"><use href="#i-x"/></svg></button>
+          </div>
+        </div>
+
+        <pre class="ds-code"><code>&lt;div class="alert alert-danger" role="alert"&gt;
+  &lt;svg class="alert-icon"&gt;...&lt;/svg&gt;
+  &lt;div&gt;
+    &lt;p class="alert-title"&gt;Caso sin equipo asignado&lt;/p&gt;
+    &lt;p class="alert-text"&gt;...&lt;/p&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+      </section>
+
+    </main>
+  </div>
+
+  <footer class="ds-footer">
+    <div class="container">
+      <p>RescuePet UI · Desarrollo de Sistemas Informáticos · Universidad Técnica de Manabí. Hecho con HTML5 y CSS3, sin frameworks. <a href="../index.html">Volver a RescuePet</a></p>
+    </div>
+  </footer>
+
+</body>
+</html>

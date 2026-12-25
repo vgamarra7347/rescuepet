@@ -1,0 +1,105 @@
+<section class="page-head" aria-labelledby="titulo-pagina">
+  <div class="page-head-text">
+    <p class="eyebrow">Seguimiento</p>
+    <h1 id="titulo-pagina">Historial de Rescates Registrados</h1>
+    <p class="lead">A continuación se detalla el estado actual de los rescates y adopciones gestionadas en el sistema.</p>
+  </div>
+  <div class="page-actions">
+    <a class="btn btn-primary btn-lg" routerLink="/reportar"><svg aria-hidden="true"><use href="#i-plus" /></svg>Nuevo reporte</a>
+  </div>
+</section>
+
+<div class="rescues-layout">
+
+  @if (aviso()) {
+    <div class="alert alert-success" role="status">
+      <svg class="alert-icon" aria-hidden="true"><use href="#i-info" /></svg>
+      <div>
+        <p class="alert-title">Listo</p>
+        <p class="alert-text">{{ aviso() }}</p>
+      </div>
+      <button type="button" class="alert-close" aria-label="Cerrar aviso" (click)="aviso.set('')">×</button>
+    </div>
+  }
+
+  @if (error()) {
+    <div class="alert alert-danger" role="alert">
+      <svg class="alert-icon" aria-hidden="true"><use href="#i-alert" /></svg>
+      <div>
+        <p class="alert-title">Hubo un problema con la API</p>
+        <p class="alert-text">{{ error() }}</p>
+        <p><button type="button" class="btn btn-outline btn-sm" (click)="cargar()">Reintentar</button></p>
+      </div>
+    </div>
+  }
+
+  @if (cargando()) {
+    <div class="alert" role="status">
+      <svg class="alert-icon" aria-hidden="true"><use href="#i-info" /></svg>
+      <div>
+        <p class="alert-title">Cargando los casos desde la API...</p>
+        <p class="alert-text">Si el servidor estuvo inactivo, la primera carga puede tardar hasta un minuto.</p>
+      </div>
+    </div>
+  } @else if (!error()) {
+    <div class="alert" role="status">
+      <svg class="alert-icon" aria-hidden="true"><use href="#i-info" /></svg>
+      <div>
+        <p class="alert-title">{{ rescates().length }} {{ rescates().length === 1 ? 'caso registrado' : 'casos registrados' }}</p>
+        <p class="alert-text">Los casos con urgencia alta aparecen primero. Use «Editar» para cambiar el estado de un caso.</p>
+      </div>
+    </div>
+
+    <!-- La tabla usa la tarjeta del UI Kit (.card) como contenedor -->
+    <section class="card card-static" aria-labelledby="titulo-tabla">
+      <div class="table-card-head">
+        <h2 id="titulo-tabla">Casos registrados</h2>
+        <div class="filtro">
+          <label class="form-label" for="filtro-estado">Estado</label>
+          <select #selector class="form-control" id="filtro-estado" (change)="filtro.set(selector.value)">
+            <option value="">Todos</option>
+            @for (e of estados; track e) {
+              <option [value]="e">{{ e }}</option>
+            }
+          </select>
+        </div>
+      </div>
+      <table class="table">
+        <caption class="visually-hidden">Casos de rescate con código, animal, ubicación, urgencia, estado y acciones</caption>
+        <thead>
+          <tr>
+            <th scope="col">Código</th>
+            <th scope="col">Animal</th>
+            <th scope="col">Ubicación</th>
+            <th scope="col">Urgencia</th>
+            <th scope="col">Estado actual</th>
+            <th scope="col">Acciones</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (r of visibles(); track r._id) {
+            <tr>
+              <td data-label="Código"><span class="case-id">{{ codigo(r._id) }}</span></td>
+              <td data-label="Animal"><span><span class="animal-name">{{ r.titulo }}</span><span class="animal-type">{{ r.categoria }}</span></span></td>
+              <td data-label="Ubicación">{{ r.ubicacion || 'Sin registrar' }}</td>
+              <td data-label="Urgencia"><span class="badge" [class]="badgeUrgencia[r.urgencia]">{{ r.urgencia }}</span></td>
+              <td data-label="Estado"><span class="badge" [class]="badgeEstado[r.estado]">{{ r.estado }}</span></td>
+              <td data-label="Acciones">
+                <span class="acciones-tabla">
+                  <a class="btn btn-outline btn-sm" [routerLink]="['/rescates', r._id, 'editar']">Editar</a>
+                  <button type="button" class="btn btn-danger btn-sm" [disabled]="eliminando() === r._id" (click)="eliminar(r)">
+                    {{ eliminando() === r._id ? 'Eliminando...' : 'Eliminar' }}
+                  </button>
+                </span>
+              </td>
+            </tr>
+          } @empty {
+            <tr><td colspan="6">No hay casos {{ filtro() ? 'con el estado «' + filtro() + '»' : 'registrados' }}.</td></tr>
+          }
+        </tbody>
+      </table>
+      <p class="table-card-foot">Mostrando {{ visibles().length }} de {{ rescates().length }} casos, obtenidos de la API REST.</p>
+    </section>
+  }
+
+</div>

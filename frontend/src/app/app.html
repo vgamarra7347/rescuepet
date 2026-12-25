@@ -1,0 +1,40 @@
+<a class="skip-link" href="#contenido" (click)="saltarAlContenido($event)">Saltar al contenido</a>
+
+<header class="app-header">
+  <div class="wrap app-header-inner">
+    <a class="brand" routerLink="/">
+      <span class="brand-mark"><svg aria-hidden="true"><use href="#i-paw" /></svg></span>
+      <span>
+        <span class="brand-name">RescuePet</span>
+        <span class="brand-sub">Sistema de control de rescate y adopción animal</span>
+      </span>
+    </a>
+    <nav aria-label="Navegación principal">
+      <ul class="nav-list">
+        <li>
+          <a class="nav-link" routerLink="/" routerLinkActive ariaCurrentWhenActive="page"
+             [routerLinkActiveOptions]="{ exact: true }">Inicio</a>
+        </li>
+        <li>
+          <a class="nav-link" routerLink="/reportar" routerLinkActive ariaCurrentWhenActive="page">Reportar caso</a>
+        </li>
+        <li>
+          <a class="nav-link" routerLink="/rescates" routerLinkActive ariaCurrentWhenActive="page">Lista de rescates</a>
+        </li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="contenido" class="app-main" tabindex="-1">
+  <div class="wrap">
+    <router-outlet />
+  </div>
+</main>
+
+<footer class="app-footer">
+  <div class="wrap app-footer-inner">
+    <p>&copy; 2026 RescuePet - Todos los derechos reservados.</p>
+    <p class="api-url">API: {{ apiUrl }}</p>
+  </div>
+</footer>
