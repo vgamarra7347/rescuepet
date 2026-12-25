@@ -1,0 +1,139 @@
+<section class="page-head" aria-labelledby="titulo-pagina">
+  <div class="page-head-text">
+    <p class="eyebrow">{{ esEdicion() ? 'Edición del caso ' + codigo() : 'Nuevo reporte' }}</p>
+    <h1 id="titulo-pagina">{{ esEdicion() ? 'Actualizar caso de rescate' : 'Formulario de Reporte de Animal en Situación de Calle' }}</h1>
+    <p class="lead">
+      {{ esEdicion() ? 'Cambie los datos o el estado del caso y guarde los cambios.' : 'Complete los siguientes campos obligatorios para notificar a nuestro equipo de rescate.' }}
+    </p>
+  </div>
+</section>
+
+<div class="report-layout">
+
+  <section class="card card-static report-card" aria-labelledby="titulo-form">
+    <div class="card-body">
+      <h2 id="titulo-form" class="visually-hidden">Datos del caso</h2>
+
+      @if (error()) {
+        <div class="alert alert-danger" role="alert">
+          <svg class="alert-icon" aria-hidden="true"><use href="#i-alert" /></svg>
+          <div>
+            <p class="alert-title">No se pudo guardar el caso</p>
+            <p class="alert-text">{{ error() }}</p>
+          </div>
+        </div>
+      }
+
+      @if (cargando()) {
+        <p class="form-note" role="status">Cargando los datos del caso...</p>
+      } @else {
+        <form class="form" [formGroup]="form" (ngSubmit)="guardar()" novalidate>
+
+          <p class="form-note">Los campos con <span class="required">*</span> son obligatorios.</p>
+
+          <div class="form-group">
+            <label class="form-label" for="titulo">Título del caso <span class="required">*</span></label>
+            <input class="form-control" type="text" id="titulo" formControlName="titulo"
+                   placeholder="Ej. Perro herido en la Av. Manabí"
+                   [attr.aria-invalid]="invalido('titulo') || null" aria-describedby="titulo-ayuda">
+            @if (invalido('titulo')) {
+              <p class="form-error" id="titulo-ayuda">Escriba un título corto para el caso.</p>
+            } @else {
+              <p class="form-help" id="titulo-ayuda">Qué animal es y dónde se encontró.</p>
+            }
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label" for="categoria">Tipo de animal <span class="required">*</span></label>
+              <select class="form-control" id="categoria" formControlName="categoria"
+                      [attr.aria-invalid]="invalido('categoria') || null">
+                <option value="">Seleccione una opción</option>
+                @for (c of categorias; track c) {
+                  <option [value]="c">{{ c }}</option>
+                }
+              </select>
+              @if (invalido('categoria')) {
+                <p class="form-error">Seleccione el tipo de animal.</p>
+              }
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="urgencia">Nivel de urgencia <span class="required">*</span></label>
+              <select class="form-control" id="urgencia" formControlName="urgencia"
+                      [attr.aria-invalid]="invalido('urgencia') || null" aria-describedby="urgencia-ayuda">
+                <option value="">Seleccione el nivel</option>
+                @for (u of urgencias; track u) {
+                  <option [value]="u">{{ u }}</option>
+                }
+              </select>
+              @if (invalido('urgencia')) {
+                <p class="form-error" id="urgencia-ayuda">Seleccione el nivel de urgencia.</p>
+              } @else {
+                <p class="form-help" id="urgencia-ayuda">Alta: herido o en peligro. Media: enfermo o desnutrido. Baja: sano y sin hogar.</p>
+              }
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="ubicacion">Ubicación del incidente</label>
+            <input class="form-control" type="text" id="ubicacion" formControlName="ubicacion"
+                   placeholder="Ej. Calle 5 y Av. Metropolitana" aria-describedby="ubicacion-ayuda">
+            <p class="form-help" id="ubicacion-ayuda">Indique calles y una referencia cercana para encontrar al animal.</p>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="descripcion">Descripción física y estado de salud aparente <span class="required">*</span></label>
+            <textarea class="form-control" id="descripcion" formControlName="descripcion" rows="4"
+                      placeholder="Describa el color, tamaño y si presenta heridas visibles..."
+                      [attr.aria-invalid]="invalido('descripcion') || null"></textarea>
+            @if (invalido('descripcion')) {
+              <p class="form-error">Describa al animal y su estado de salud.</p>
+            }
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="estado">Estado del caso <span class="required">*</span></label>
+            <select class="form-control" id="estado" formControlName="estado" aria-describedby="estado-ayuda">
+              @for (e of estados; track e) {
+                <option [value]="e">{{ e }}</option>
+              }
+            </select>
+            <p class="form-help" id="estado-ayuda">Un caso nuevo empieza como «Rescatado».</p>
+          </div>
+
+          <div class="form-actions">
+            <button type="submit" class="btn btn-primary btn-lg" [disabled]="enviando()">
+              <svg aria-hidden="true"><use href="#i-send" /></svg>
+              {{ enviando() ? 'Guardando...' : esEdicion() ? 'Guardar cambios' : 'Enviar reporte' }}
+            </button>
+            @if (esEdicion()) {
+              <a class="btn btn-ghost btn-lg" routerLink="/rescates">Cancelar</a>
+            } @else {
+              <button type="button" class="btn btn-ghost btn-lg" (click)="limpiar()">Limpiar formulario</button>
+            }
+          </div>
+        </form>
+      }
+    </div>
+  </section>
+
+  <aside class="report-aside" aria-label="Información sobre el reporte">
+    <div class="alert alert-warning" role="status">
+      <svg class="alert-icon" aria-hidden="true"><use href="#i-alert" /></svg>
+      <div>
+        <p class="alert-title">¿El animal está herido?</p>
+        <p class="alert-text">Marque urgencia alta. Esos casos aparecen primero en el panel y en la lista de rescates.</p>
+      </div>
+    </div>
+
+    <section class="panel" aria-labelledby="titulo-pasos">
+      <h2 id="titulo-pasos" class="section-title">Qué pasa después</h2>
+      <ol class="steps">
+        <li><p><strong>Registro del caso</strong><span>La API valida los datos y los guarda en MongoDB Atlas.</span></p></li>
+        <li><p><strong>Asignación del equipo</strong><span>Se envía un voluntario según la urgencia.</span></p></li>
+        <li><p><strong>Seguimiento</strong><span>El caso aparece en la lista de rescates, donde se actualiza su estado.</span></p></li>
+      </ol>
+    </section>
+  </aside>
+
+</div>

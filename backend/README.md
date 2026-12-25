@@ -18,14 +18,25 @@ Copia `.env.example` con el nombre `.env` y completa tus datos.
 |---|---|
 | `PORT` | Número de puerto local del servidor. |
 | `MONGODB_URI` | Dirección de la base de datos en MongoDB Atlas. |
+| `CORS_ORIGINS` | Direcciones del frontend que pueden usar la API, separadas por comas. |
 
 El archivo `.env` no se sube a GitHub porque contiene la contraseña de la base de datos.
 
 ## Cómo ejecutarlo
 ```
 npm install
-node server.js
+npm start
 ```
+
+## Despliegue en Render
+| Campo | Valor |
+|---|---|
+| Root Directory | `backend` |
+| Build Command | `npm install` |
+| Start Command | `npm start` |
+| Instance Type | Free |
+
+En Render, `PORT` lo define la plataforma. `MONGODB_URI` y `CORS_ORIGINS` se cargan en la pestaña Environment del servicio. El plan gratuito apaga el servidor tras 15 minutos sin uso y tarda cerca de un minuto en volver a encender.
 
 ## Endpoints
 | Método | Ruta | Descripción |
