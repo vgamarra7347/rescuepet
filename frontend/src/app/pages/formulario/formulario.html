@@ -98,7 +98,9 @@
                 <option [value]="e">{{ e }}</option>
               }
             </select>
-            <p class="form-help" id="estado-ayuda">Un caso nuevo empieza como «Rescatado».</p>
+            <p class="form-help" id="estado-ayuda">
+              {{ esEdicion() ? 'Cambie el estado según el avance del caso.' : 'Un caso nuevo empieza como «Rescatado».' }}
+            </p>
           </div>
 
           <div class="form-actions">
