@@ -42,3 +42,25 @@ Las tres vistas del sistema ya usan el UI Kit y un layout adaptable. Cada págin
 | Menos de 480 px | Menos relleno lateral y botones del formulario a todo el ancho |
 
 Rama de trabajo: `feature/responsive-layout`, creada desde `develop`.
+
+### API REST con MongoDB (Actividad 8)
+La carpeta `backend/` tiene la API hecha con Node.js, Express y Mongoose. Guarda los casos en MongoDB Atlas y responde en las rutas `GET`, `POST`, `PUT` y `DELETE` de `/rescates`. Las instrucciones para ejecutarla están en `backend/README.md`.
+
+### Proyecto final: integración full stack y despliegue (Actividad 9)
+Las vistas estáticas pasaron a una aplicación de una sola página (SPA) hecha en Angular, dentro de la carpeta `frontend/`. Tiene tres componentes: el panel de inicio (Dashboard), el formulario para registrar o editar un caso y la lista de rescates. Los tres piden los datos a la API con llamadas HTTP asíncronas.
+
+El sistema completo funciona en la nube y no depende de ningún servidor local:
+
+| Parte | Servicio | Dirección |
+|---|---|---|
+| Frontend (Angular) | Vercel | https://rescuepet-vgamarra.vercel.app |
+| Backend (API REST) | Render | https://rescuepet-api.onrender.com/rescates |
+| Base de datos | MongoDB Atlas | Cluster `rescuepet`, colección `rescates` |
+
+El navegador carga la SPA desde Vercel. La SPA llama a la API en Render, y la API lee y escribe en Atlas. Render solo acepta peticiones del dominio de Vercel, que se configura en la variable `CORS_ORIGINS`. La cadena de conexión a Atlas está en la variable `MONGODB_URI` de Render y no se sube al repositorio.
+
+El plan gratuito de Render apaga el servidor después de 15 minutos sin uso. La primera petición después de ese tiempo puede tardar cerca de un minuto en responder.
+
+Los pasos para cada despliegue están en `backend/README.md` (Render) y `frontend/README.md` (Vercel).
+
+Rama de trabajo: `feature/frontend-spa`, creada desde `develop` y unida a `main` para publicar.
