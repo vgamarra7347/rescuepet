@@ -1,0 +1,46 @@
+/* Ajustes propios de la SPA (Actividad 9).
+   Los componentes salen de styles/ui-kit.css (Actividad 5)
+   y el esqueleto de las vistas de styles/layout.css (Actividad 6). */
+
+/* Fichas de animales silvestres, como la iguana */
+.card-media.is-wild {
+  --media-bg: var(--color-success-soft);
+  --media-fg: var(--color-success);
+}
+
+/* main recibe el foco desde el enlace "Saltar al contenido" */
+.app-main:focus {
+  outline: none;
+}
+
+/* Filtro por estado en la cabecera de la tabla */
+.table-card-head {
+  flex-wrap: wrap;
+  gap: var(--space-4);
+}
+
+.filtro {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.filtro .form-label {
+  margin: 0;
+}
+
+.filtro .form-control {
+  width: auto;
+  min-width: 11rem;
+}
+
+/* Botones Editar y Eliminar de cada fila */
+.acciones-tabla {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.api-url {
+  overflow-wrap: anywhere;
+}
